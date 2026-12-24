@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Vale — Light the Five Beacons</title>
+<!--
+  Lantern Vale: offline open-world game in plain ES modules (src/):
+  config.js layout data, random.js seeded RNG, world.js simulation,
+  render.js drawing/HUD/maps, input.js, sound.js (WebAudio synth),
+  shots.js screenshot scenes, main.js boot and loop. No libraries,
+  fonts, images or network requests.
+-->
+<style>
+  /* The page is only a frame for the canvas. The canvas fills the whole
+     window and the renderer scales the world view to fit, so the game
+     works at any window size without scroll bars. */
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #17251f;
+  }
+  #game-canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    cursor: crosshair;
+    touch-action: none;
+  }
+  /* A tiny fallback note that only shows if JavaScript modules fail. */
+  #fallback-note {
+    position: fixed;
+    inset: auto 12px 12px 12px;
+    color: #f3e9cf;
+    font: 14px/1.5 Georgia, "Times New Roman", serif;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0.0;
+    transition: opacity 0.6s ease 2.5s;
+  }
+</style>
+</head>
+<body>
+<canvas id="game-canvas" aria-label="Lantern Vale game canvas"></canvas>
+<p id="fallback-note">Lantern Vale needs JavaScript modules. Please open it in a modern desktop browser.</p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
